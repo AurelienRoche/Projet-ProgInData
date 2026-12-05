@@ -14,7 +14,7 @@ from sklearn.cluster import OPTICS, KMeans
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data/processed/ultramarathon_cleaned.parquet"
 GEO_PATH = ROOT / "data/countries_shp/ne_110m_admin_0_countries.shp"
-TEAM_MEMBERS = "[Complete team member names here]"
+TEAM_MEMBERS = "Aurelien Roche Armand Bussolino Jeremie Leroy_Dubief"
 DATASET_NAME = "Two Centuries of Ultra-Marathon Races"
 DISTANCES = {50.0: "50 km", 80.4672: "50 miles", 100.0: "100 km", 160.9344: "100 miles"}
 DISTANCE_GROUPS = ["Under 60 km", "60–99 km", "100–159 km", "160+ km"]
@@ -237,15 +237,38 @@ def temporal_tab(data):
         chart_card(covid, "Expected minus actual participation, based on a continuation of pre-2020 trends. This counterfactual is not a causal estimate of the pandemic impact.")])
 
 
-# Input: shapefile path. Output: country names, approximate coordinates, geographical shapes.
+# Input: shapefile path
+# Output: country names and geographical coordinates
 def load_geography(path):
+
     geo = gpd.read_file(path)
+
     names = geo.set_index("adm0_a3")["admin"].to_dict()
-    names.update({"HKG": "Hong Kong", "SGP": "Singapore", "AND": "Andorra", "MCO": "Monaco", "MLT": "Malta"})
-    centroids = geo.to_crs("EPSG:6933").geometry.centroid.to_crs("EPSG:4326")
-    coords = pd.DataFrame({"Latitude": centroids.y, "Longitude": centroids.x}, index=geo["adm0_a3"].values)
+
+    names.update({
+        "HKG": "Hong Kong",
+        "SGP": "Singapore",
+        "AND": "Andorra",
+        "MCO": "Monaco",
+        "MLT": "Malta"
+    })
+
+    centroids = (
+        geo.to_crs("EPSG:6933")
+        .geometry.centroid
+        .to_crs("EPSG:4326")
+    )
+
+    coords = pd.DataFrame({
+        "Latitude": centroids.y.to_numpy(),
+        "Longitude": centroids.x.to_numpy()
+    }, index=geo["adm0_a3"].to_numpy())
+
     coords.loc["HKG"] = [22.32, 114.17]
-    return names, coords[~coords.index.duplicated(keep="first")]
+
+    coords = coords[~coords.index.duplicated(keep="first")]
+
+    return names, coords
 
 
 # Input: unfiltered dataset and coordinates. Output: fixed clustering results.
