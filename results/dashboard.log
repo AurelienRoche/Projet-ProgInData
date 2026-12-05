@@ -1,0 +1,23 @@
+Dash is running on http://127.0.0.1:8050/
+
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:8050
+Press CTRL+C to quit
+127.0.0.1 - - [05/Dec/2026 16:30:02] "GET /_reload-hash HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:31:02] "GET /_reload-hash HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:32:02] "GET /_reload-hash HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:33:02] "GET /_reload-hash HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:34:02] "GET /_reload-hash HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:35:02] "GET /_reload-hash HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:36:02] "GET /_reload-hash HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:37:02] "GET /_reload-hash HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:38:02] "GET /_reload-hash HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:39:02] "GET /_reload-hash HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:40:02] "GET /_reload-hash HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:41:02] "GET /_reload-hash HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:42:02] "GET /_reload-hash HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:43:02] "GET /_reload-hash HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:44:02] "GET /_reload-hash HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:45:02] "GET /_reload-hash HTTP/1.1" 200 -

@@ -237,38 +237,15 @@ def temporal_tab(data):
         chart_card(covid, "Expected minus actual participation, based on a continuation of pre-2020 trends. This counterfactual is not a causal estimate of the pandemic impact.")])
 
 
-# Input: shapefile path
-# Output: country names and geographical coordinates
+# Input: shapefile path. Output: country names, approximate coordinates, geographical shapes.
 def load_geography(path):
-
     geo = gpd.read_file(path)
-
     names = geo.set_index("adm0_a3")["admin"].to_dict()
-
-    names.update({
-        "HKG": "Hong Kong",
-        "SGP": "Singapore",
-        "AND": "Andorra",
-        "MCO": "Monaco",
-        "MLT": "Malta"
-    })
-
-    centroids = (
-        geo.to_crs("EPSG:6933")
-        .geometry.centroid
-        .to_crs("EPSG:4326")
-    )
-
-    coords = pd.DataFrame({
-        "Latitude": centroids.y.to_numpy(),
-        "Longitude": centroids.x.to_numpy()
-    }, index=geo["adm0_a3"].to_numpy())
-
+    names.update({"HKG": "Hong Kong", "SGP": "Singapore", "AND": "Andorra", "MCO": "Monaco", "MLT": "Malta"})
+    centroids = geo.to_crs("EPSG:6933").geometry.centroid.to_crs("EPSG:4326")
+    coords = pd.DataFrame({"Latitude": centroids.y, "Longitude": centroids.x}, index=geo["adm0_a3"].values)
     coords.loc["HKG"] = [22.32, 114.17]
-
-    coords = coords[~coords.index.duplicated(keep="first")]
-
-    return names, coords
+    return names, coords[~coords.index.duplicated(keep="first")]
 
 
 # Input: unfiltered dataset and coordinates. Output: fixed clustering results.
@@ -365,11 +342,6 @@ def spatial_tab(data, names, coords, clusters, algorithm):
 # Input: cleaned dataframe and geography. Output: configured Dash application.
 def create_dashboard(data, names, coords):
     clusters = build_clusters(data, coords)
-    print("Number of clustered countries:", len(clusters))
-
-    print(clusters["KMeans"].value_counts())
-
-    print(clusters["OPTICS"].value_counts())    
     years = [int(data["Year"].min()), int(data["Year"].max())]
     age_bounds = [int(np.floor(data["Athlete age"].min())), int(np.ceil(data["Athlete age"].max()))]
     app = Dash(__name__, external_stylesheets=[dbc.themes.FLATLY])
