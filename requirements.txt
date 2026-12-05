@@ -12,3 +12,5 @@ dash
 jupyter
 ipykernel
 pyarrow
+dash
+dash-bootstrap-components
