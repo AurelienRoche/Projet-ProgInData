@@ -120,8 +120,8 @@ Open [http://127.0.0.1:8050](http://127.0.0.1:8050) in a browser.
 ## Team Members
 
 - Aurélien Roche
-- Member 2
-- Member 3
+- Leory-Dubief Jeremie
+- Bussolino Armand
 
 ## Project Status
 
